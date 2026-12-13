@@ -4,3 +4,5 @@ target/
 *.whl
 .venv/
 __pycache__/
+dist/
+node_modules/

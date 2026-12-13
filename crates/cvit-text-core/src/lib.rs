@@ -18,6 +18,71 @@ pub fn opcodes<T: Eq + Hash>(a: &[T], b: &[T]) -> Option<Vec<Opcode>> {
     if b.len() >= 200 {
         positions.retain(|_, v| v.len() <= b.len() / 100 + 1);
     }
+    indexed(a, b, |token| positions.get(token).map(Vec::as_slice))
+}
+
+/// Compact index for integer tokens, especially small alphabets on WebAssembly.
+/// Long collision chains defer to the generic matcher with its original budget.
+pub fn integer_opcodes(a: &[u32], b: &[u32]) -> Option<Vec<Opcode>> {
+    if a.len().max(b.len()) > 65536 {
+        return None;
+    }
+    let size = (b.len().max(8) * 2).next_power_of_two();
+    let shift = 32 - size.trailing_zeros();
+    // A zero count marks an unoccupied slot. Build contiguous, increasing
+    // positions so the same matching code handles ties and popularity.
+    let mut table = vec![(0u32, 0usize, 0usize); size];
+    let mut slots = Vec::with_capacity(b.len());
+    for &key in b {
+        let mut k = (key.wrapping_mul(0x9e3779b9) >> shift) as usize;
+        let mut probes = 0;
+        while table[k].1 != 0 && table[k].0 != key {
+            probes += 1;
+            if probes >= 16 {
+                return opcodes(a, b);
+            }
+            k = (k + 1) & (size - 1);
+        }
+        table[k].0 = key;
+        table[k].1 += 1;
+        slots.push(k);
+    }
+    let mut end = 0;
+    for (_, count, offset) in &mut table {
+        *offset = end;
+        end += *count;
+    }
+    let mut positions = vec![0usize; b.len()];
+    for (j, k) in slots.into_iter().enumerate() {
+        positions[table[k].2] = j;
+        table[k].2 += 1;
+    }
+    let threshold = if b.len() < 200 {
+        usize::MAX
+    } else {
+        b.len() / 100 + 1
+    };
+    indexed(a, b, |&key| {
+        let mut k = (key.wrapping_mul(0x9e3779b9) >> shift) as usize;
+        for _ in 0..16 {
+            let (id, count, end) = table[k];
+            if count == 0 {
+                break;
+            }
+            if id == key {
+                return (count <= threshold).then(|| &positions[end - count..end]);
+            }
+            k = (k + 1) & (size - 1);
+        }
+        None
+    })
+}
+
+fn indexed<'a, T: Eq>(
+    a: &[T],
+    b: &[T],
+    lookup: impl Fn(&T) -> Option<&'a [usize]>,
+) -> Option<Vec<Opcode>> {
     let mut pending = vec![(0, a.len(), 0, b.len())];
     let mut blocks = Vec::new();
     let mut budget = 4_000_000usize;
@@ -29,7 +94,7 @@ pub fn opcodes<T: Eq + Hash>(a: &[T], b: &[T]) -> Option<Vec<Opcode>> {
         for (i, token) in a.iter().enumerate().take(ah).skip(al) {
             stamp += 1;
             budget = budget.checked_sub(1)?;
-            let Some(indices) = positions.get(token) else {
+            let Some(indices) = lookup(token) else {
                 continue;
             };
             budget = budget.checked_sub(indices.len())?;

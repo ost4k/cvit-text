@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Cvit Text benchmark</title>
+<pre>Running comparisons…</pre><script type="module">
+import {run} from './run.js';
+const output=document.querySelector('pre');
+try {output.textContent=JSON.stringify(await run(),null,2);}
+catch(error){output.textContent=String(error);}
+</script>

@@ -1,0 +1,41 @@
+{
+  "name": "@cvit/text",
+  "version": "0.1.0",
+  "description": "Bounded Unicode and token diffs backed by Cvit Text WebAssembly",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ost4k/cvit-text.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./engine.wasm": "./dist/engine_bg.wasm"
+  },
+  "files": [
+    "dist/engine.js",
+    "docs",
+    "examples",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "CONTRIBUTING.md",
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/engine_bg.wasm"
+  ],
+  "scripts": {
+    "build": "sh tools/build-web.sh",
+    "test": "node --test tests/web.test.js",
+    "benchmark": "node benchmarks/web/node.mjs",
+    "test:package": "node tools/check-package.mjs",
+    "demo": "python tools/offline_demo.py"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

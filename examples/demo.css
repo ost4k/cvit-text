@@ -1,0 +1,30 @@
+* { box-sizing:border-box }
+:root { color:#182e28; background:#f8f8f2; font:16px/1.55 system-ui,sans-serif; --green:#11644b }
+body { max-width:964px; margin:auto; padding:0 clamp(18px,5vw,54px) 48px }
+header,.mode,.actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+header { justify-content:space-between; padding:20px 0; border-bottom:1px solid #c9d5ca; font-weight:650 }
+strong { color:var(--green); font-size:26px; vertical-align:middle; margin-right:5px }
+a { color:var(--green); text-underline-offset:4px }
+.eyebrow { font:bold 12px monospace; color:var(--green); letter-spacing:.13em; margin-top:38px }
+h1 { font:normal clamp(40px,7vw,66px)/1.1 Georgia,serif; letter-spacing:-.04em; margin:10px 0 }
+p,footer { color:#486057 }
+.mode { margin:28px 0 18px; gap:5px }
+button { background:transparent; color:inherit; font:600 15px system-ui; border:none; cursor:pointer; padding:11px 15px; border-radius:9px }
+button:hover,button[aria-pressed=true] { background:#dfece3; color:#124f3c }
+#run { background:var(--green); color:white }
+button:disabled { opacity:.55 }
+:focus-visible { outline:3px solid #ae590d; outline-offset:3px }
+.pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:16px }
+label,h2 { font-size:15px; font-weight:650 }
+textarea,input,section { display:block; width:100%; border:1px solid #bdcdc3; padding:17px; border-radius:12px; margin:7px 0 12px; color:inherit; background:white }
+textarea,input,#result { font:21px/1.5 Georgia,serif; white-space:pre-wrap; overflow-wrap:anywhere }
+textarea { min-height:155px; resize:vertical }
+.actions { margin:10px 0 22px }
+section { background:#fffef8; padding:22px }
+h2 { margin:0 0 10px }
+ins,mark { background:#cef0d3; color:#114529; text-decoration:none }
+del { background:#fce0d9; color:#812e20 }
+details,footer { font-size:14px; margin-top:20px }
+summary { cursor:pointer; font-weight:600 }
+pre { max-height:16rem; overflow:auto }
+footer { border-top:1px solid #c9d5ca; padding-top:18px }
