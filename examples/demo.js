@@ -61,9 +61,12 @@ function compare() {
     if (!engine) return;
     el('result').replaceChildren();
     el('raw').textContent='';
+    el('save').disabled=true;
+    el('legend').hidden=mode==='quote';
     try {
         const data=(mode==='quote'?rank:diff)(el('before').value,el('after').value);
         el('raw').textContent=JSON.stringify(data,null,2);
+        el("save").disabled=false;
     } catch (error) { el('summary').textContent=error.message; }
 }
 const sample = el('after').defaultValue;
@@ -84,6 +87,21 @@ for (const id of modes) el(id).onclick=()=>{
     if (!drafts.has(group())) return reset();
     fields.forEach((key,i)=>el(key).value=drafts.get(group())[i]);
     compare();
+};
+el('save').onclick=()=>{
+    const file=new Blob([el('raw').textContent],{type:'application/json'});
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(file);
+    link.download='cvit-text-'+mode+'.json';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+for (const id of ['before','after','needle']) el(id).oninput=()=>{
+    el('save').disabled=true;
+    el('raw').textContent='';
+    el('result').replaceChildren();
+    el('legend').hidden=true;
+    el('summary').textContent='Draft changed. Run the comparison again.';
 };
 el('run').onclick=compare;
 el('reset').onclick=reset;

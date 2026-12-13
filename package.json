@@ -1,6 +1,6 @@
 {
   "name": "@cvit/text",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bounded Unicode and token diffs backed by Cvit Text WebAssembly",
   "license": "MIT",
   "type": "module",

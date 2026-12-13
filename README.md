@@ -5,7 +5,7 @@ tokens. The edit operations follow Python's `difflib.SequenceMatcher` with
 default popularity filtering. The algorithm preserves token order and
 code-point offsets, including combining marks. It never normalizes the text.
 
-[Offline demo](https://github.com/ost4k/cvit-text/releases/download/web-0.1.0/cvit-text-demo.html) · [API](docs/api.md) · [Measurements](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Releases](docs/release.md)
+[Offline demo](https://github.com/ost4k/cvit-text/releases/download/web-0.1.1/cvit-text-demo.html) · [API](docs/api.md) · [Measurements](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Releases](docs/release.md)
 
 ## JavaScript and TypeScript
 

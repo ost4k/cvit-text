@@ -1,5 +1,11 @@
 # Changelog
 
+## Web 0.1.1
+
+- Aligned the text comparison demo with the Cvit Speech layout on mobile and desktop.
+- Added local JSON export and invalidation of stale results after edits.
+- No changes to matcher behavior or the Python package.
+
 ## Web 0.1.0
 
 - Added ESM and TypeScript bindings for character and token diffs and context similarity.

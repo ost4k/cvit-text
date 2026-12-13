@@ -1,28 +1,46 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cvit Text · Text lab</title>
+<title>Cvit Text — text comparison</title>
 <link rel="stylesheet" href="./demo.css">
-<header><div><strong>✳</strong> Cvit Text</div><a href="https://github.com/ost4k/cvit-text">GitHub ↗</a></header>
+</head>
+<body>
+<header><div><svg width="29" height="29" viewBox="0 0 29 29" aria-hidden="true"><rect width="29" height="29" rx="8" fill="#18233a"/><path d="M8 10h13M8 14.5h13M8 19h8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>Cvit Text</div></header>
 <main>
-<p class="eyebrow">TEXT LAB &nbsp; / &nbsp; 01</p>
-<h1>What changed?</h1>
-<p>Compare two drafts or locate a repeated quote. Your text stays in this tab.</p>
+<h1>Text comparison</h1>
+<div class="workbench">
+<section aria-labelledby="source">
+<h2 id="source">Source</h2>
+<div class="fields">
 <div class="mode" aria-label="Comparison mode" role="group">
 <button id="chars" aria-pressed="true">Characters</button>
 <button id="words" aria-pressed="false">Words</button>
-<button id="quote" aria-pressed="false">Quote context</button>
+<button id="quote" aria-pressed="false">Quote</button>
 </div>
-<div class="pair">
-<label>Original<textarea id="before" maxlength="4000" lang="uk">Вечір спускався на місто. Біля мосту тихо шуміла річка.</textarea></label>
-<label>Revision<textarea id="after" maxlength="4000" lang="uk">Ранок огортав місто. Біля мосту вже шуміла річка. 🌊</textarea></label>
-</div>
+<label>Original<textarea id="before" rows="3" maxlength="4000" lang="uk">Вечір спускався на місто. Біля мосту тихо шуміла річка.</textarea></label>
+<label>Revision<textarea id="after" rows="3" maxlength="4000" lang="uk">Вечір спускався на старе місто. Біля мосту шуміла річка. 🌊</textarea></label>
 <label id="needleBox" hidden>Quoted passage<input id="needle" maxlength="120" value="шуміла річка" lang="uk"></label>
-<div class="actions"><button id="run" disabled>Compare drafts</button><button id="reset">Load example</button></div>
-<section aria-live="polite"><h2 id="summary">Loading WebAssembly…</h2><div id="result" lang="uk"></div></section>
-<details><summary>Inspect the result</summary><pre id="raw"></pre></details>
-<footer>Character positions count Unicode code points. Word mode counts alternating whitespace and text tokens. Quote scores use at most 40 code points on each side.</footer>
+<p>Your text stays in the browser.</p>
+</div>
+<footer><button class="primary" id="run" disabled>Compare drafts</button><button id="reset">Load example</button></footer>
+</section>
+<section aria-labelledby="output">
+<h2 id="output">Comparison</h2>
+<div class="preview">
+<div id="result" lang="uk"></div>
+<div id="legend"><del>Removed</del> <ins>Added</ins></div>
+</div>
+<footer><p role="status" id="summary">Loading WebAssembly…</p>
+<button class="primary" id="save" disabled>Download JSON</button>
+<details><summary>Inspect result</summary><pre id="raw"></pre></details>
+</footer>
+</section>
+</div>
+<details class="technical"><summary>Technical details</summary>
+<p>Character positions count Unicode code points. Word mode keeps whitespace as separate tokens. Quote scores compare up to 40 code points on either side of each match.</p>
+<a href="https://github.com/ost4k/cvit-text">Source and documentation</a></details>
 </main>
 <script type="module" src="demo.js"></script>
-</html>
+</body></html>
