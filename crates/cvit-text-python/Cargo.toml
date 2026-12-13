@@ -1,0 +1,13 @@
+[package]
+name = "cvit-text"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "cvit_text"
+crate-type = ["cdylib"]
+
+[dependencies]
+cvit-text-core = { path = "../cvit-text-core" }
+pyo3 = "=0.30.1"

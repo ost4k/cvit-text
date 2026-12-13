@@ -1,0 +1,6 @@
+.local/
+target/
+*.log
+*.whl
+.venv/
+__pycache__/
