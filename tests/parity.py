@@ -37,3 +37,5 @@ for _ in range(500):
     )
 assert cvit_text.char_opcodes("аб" * 32768, "аб" * 32768) is not None
 print("500 multi-token cases passed")
+assert cvit_text.word_opcodes(["x" * 65537], []) is None
+assert cvit_text.word_opcodes([""] * 65537, []) is None

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["maturin==1.16.0"]
+build-backend = "maturin"
+
+[project]
+name = "cvit-text"
+version = "0.1.0"
+description = "Bounded SequenceMatcher-compatible diffs for Unicode text and tokens"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Text Processing",
+]
+
+[project.urls]
+Repository = "https://github.com/ost4k/cvit-text"
+Issues = "https://github.com/ost4k/cvit-text/issues"
+
+[tool.maturin]
+manifest-path = "crates/cvit-text-python/Cargo.toml"
+locked = true
+include = [{path = "tests/parity.py", format = "sdist"}]

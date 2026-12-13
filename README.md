@@ -1,36 +1,65 @@
 # Cvit Text
 
-Local Rust workspace. The core has no Python dependencies. The optional
-`cvit_text` extension exposes API_VERSION 1 for Python callers. No registry
-publication is required. Package names and distribution rights must be checked
-before any public release.
+A Rust library with Python bindings for comparing Unicode text and lists of
+tokens. The edit operations follow Python's `difflib.SequenceMatcher` with
+default popularity filtering. The algorithm preserves token order and
+code-point offsets, including combining marks. It never normalizes the text.
 
-## Diff
+## Python
 
-`char_opcodes(old, new)` compares Unicode scalar values. `word_opcodes(a,b)`
-accepts two sequences of strings already split by the application. Both return
-SequenceMatcher-style tags and half-open ranges, with popularity filtering on
-the second input. No Unicode normalization, whitespace folding, HTML rendering
-or database interaction occurs in the kernel.
+Install the package with `python -m pip install cvit-text`. Import it as
+`cvit_text`. The Python API targets CPython 3.10 and newer.
 
-Callers must cap both sequence lengths and total input text before PyO3
-materializes the arguments. Reader caps each side at 65,536 code points.
-The core returns None for more than 65,536 elements per side or when the
-four-million scan budget runs out. Callers must then run their compatible
-fallback, never treat None as an empty change set.
+```python
+from difflib import SequenceMatcher
+import cvit_text
 
-## Build and test
+def compare(old, new):
+    edits = cvit_text.char_opcodes(old, new)
+    if edits is None:
+        return SequenceMatcher(None, old, new).get_opcodes()
+    return edits
 
-Qualified locally on Linux amd64 with Rust 1.100.1, maturin 1.16.0 and CPython
-3.15.2. Use an isolated Python environment with maturin installed.
+assert compare("ліс", "літо") == [
+    ("equal", 0, 2, 0, 2),
+    ("replace", 2, 3, 2, 4),
+]
+assert cvit_text.word_opcodes(["blue", "sky"], ["sky"]) == [
+    ("delete", 0, 1, 0, 0),
+    ("equal", 1, 2, 0, 1),
+]
+```
+
+`API_VERSION` is 1. Both functions return a list of five-tuples
+`(tag, old_start, old_end, new_start, new_end)`. Ranges are half-open.
+Tags are `equal`, `delete`, `insert` and `replace`. The Python functions
+expect valid Unicode strings without unpaired surrogates. The caller
+controls tokenization and escaping.
+
+Each side is limited to 65,536 code points and 65,536 elements. The core
+also limits candidate scanning to four million steps. Exceeding a budget
+returns `None`. Callers may reject expensive input or run an appropriate
+fallback. The example fallback is not resource bounded.
+
+## Development
+
+The dependency-free Rust core is under `crates/cvit-text-core`. The
+extension is built separately using PyO3 and maturin. For a local build,
+install Rust with edition 2024 support and use an isolated Python environment.
 
 ```sh
+python -m pip install maturin==1.16.0
 cargo test --locked -p cvit-text-core
-maturin build --locked --release -m crates/cvit-text-python/Cargo.toml -i python --out .local/artifacts
-python -m pip install --no-index --no-deps .local/artifacts/cvit_text-0.1.0-*.whl
+maturin build --release --locked -i python --out .local/artifacts
+maturin sdist --out .local/artifacts
+python -m pip install --no-index --no-deps .local/artifacts/*.whl
 python tests/parity.py
 ```
 
-The downstream Reader benchmark and integration record live in
-`docs/performance/cvit-text.md` in Reader. No WASM diff export is needed for
-the existing history UI, which renders server-computed changes.
+The document and WebAssembly experiments in `benchmarks/` are separate
+workspaces. They are not part of the Python API. See their
+[benchmark notes](benchmarks/README.md).
+
+## License
+
+[MIT](LICENSE).
